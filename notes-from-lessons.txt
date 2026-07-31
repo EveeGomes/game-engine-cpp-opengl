@@ -11,3 +11,14 @@
 	  So there are two buffers: the front buffer (currently being diplayed on the screen), and the back buffer (where rendering takes place).
 	  Once the drawing is complete in the back buffer, the buffers are swapped, and the new rendered image is displayed on the screen.
 	  This allows for smooth animations and transitions. :)
+
+# Lesson 5:
+	- Objects rendered using modern graphics APIs:
+	They exist in a 3D space, which give each of them a position in that space represented by 3 coordinated axis: x, y, and z.
+	There are different coordinate systems: 
+	  - Right-handed system: by using the right hand, if pointing the thumb in the direction of the positive x-axis, and the index finger 
+	    in the direction of the positive y-axis, then the middle finger will point towards yourself. That means the positive z-axis is
+		pointing out of the screen.
+	  - Left-handed system: by using the left hand, if pointing the thumb in the direction of the positive x-axis, and the index finger in
+	    the direction of the positive y-axis, then the middle finger will point away from youself! That means the positive z-axis is 
+		pointing into the screen.

@@ -1,3 +1,4 @@
+#include <GL/glew.h>
 #include <glfw/glfw3.h>
 #include <iostream>
 
@@ -9,6 +10,11 @@ int main() {
       std::cerr << "Failed to initialize GLFW" << std::endl;
       return -1;
    }
+
+   // Tell GLEW which OpenGL context and version to use. In this case, we are using OpenGL version 3.3 and the core profile.
+   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
    // Attemp to create a window. The function returns a pointer to the window object if successful, or NULL if it fails.
    GLFWwindow* window = glfwCreateWindow(1280, 720, "GameDevelopmentProject", nullptr, nullptr);
@@ -24,6 +30,16 @@ int main() {
    // Set a position for the window on the screen
    glfwSetWindowPos(window, 600, 500);
 
+   // To use this context, we must specify the window that we want to use.
+   glfwMakeContextCurrent(window);
+
+   // To be able o use OpenGL functions, we need to initialize GLEW! Then, our window will be ready to be rendered.
+   if (glewInit() != GLEW_OK)
+   {
+      std::cout << "Error trying to initialize GLEW." << std::endl;
+      return -1;
+   }
+   
    // If the window was created successfully, we enter the main event loop (which continues until the window is closed).
    while (!glfwWindowShouldClose(window))
    {

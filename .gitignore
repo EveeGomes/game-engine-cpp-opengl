@@ -1,0 +1,36 @@
+# Build directories
+out/
+build/
+cmake-build-*/
+
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.opendb
+
+# Generated executables
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# Object files
+*.obj
+*.o
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Ninja
+.ninja_deps
+.ninja_log
+build.ninja
+
+# OS
+.DS_Store
+Thumbs.db

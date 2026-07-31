@@ -1,7 +1,13 @@
 # Lesson 4:
-	- In Graphics APIs, colors are represented using a combination of RED, GREEN, and BLUE (RGB) values.
+	- Colors:
+	In Graphics APIs, colors are represented using a combination of RED, GREEN, and BLUE (RGB) values.
 	  Each color channel can have a value ranging from 0 to 255 (or sometimes 0..1), allowing for a wide range of colors to be created.
 	  ALPHA is another channel that represents the transparency of the color. It can also have a value from
 	  0 (completely transparent) to 255 (completely opaque) - RGBA.
 	  Each channel/component can be stored in a single byte (8 bits), and since there are normally 4 channels (RGBA), a single
 	  color typically takes up to 4 bytes (32 bits) of memory!
+	- Double Buffering:
+	A technique used in graphics programming to prevent flickering and tearing during rendering.
+	  So there are two buffers: the front buffer (currently being diplayed on the screen), and the back buffer (where rendering takes place).
+	  Once the drawing is complete in the back buffer, the buffers are swapped, and the new rendered image is displayed on the screen.
+	  This allows for smooth animations and transitions. :)

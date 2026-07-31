@@ -43,6 +43,13 @@ int main() {
    // If the window was created successfully, we enter the main event loop (which continues until the window is closed).
    while (!glfwWindowShouldClose(window))
    {
+      // Draw background color
+      glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+      glClear(GL_COLOR_BUFFER_BIT);
+
+      // Swap the front and back buffers
+      glfwSwapBuffers(window);
+
       // Poll for and process events
       glfwPollEvents();
    }

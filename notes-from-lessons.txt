@@ -22,3 +22,16 @@
 	  - Left-handed system: by using the left hand, if pointing the thumb in the direction of the positive x-axis, and the index finger in
 	    the direction of the positive y-axis, then the middle finger will point away from youself! That means the positive z-axis is 
 		pointing into the screen.
+	- Models in a scene:
+	Polygons, or triangles are the basic building blocks of 3D models. Each model is represented as a collection of triangles arrenged in space.
+	- Normalized Device Coordinates (NDC): 
+	The screen has its own coordinate system, where the x, y and z coordinates are normalized to a range of -1 to 1.
+		That means the center of the screen is (0, 0), the left edge is (-1, 0), the right edge is (1, 0), the top edge is (0, 1), and the
+		bottom edge is (0, -1). The z-axis is also normalized, where -1 is the near plane and 1 is the far plance.
+		This normalization allows for consistent rendering across different screen resolutions and aspect ratios.
+	- Each polygons is defined by its vertices (points in 3D space with their own x, y, z coordinates). A triangle has 3 vertices.
+		There are winding orders for defining the direction for tracing points of a triangle. It can be clockwise (CW) or counter-clocwise (CCW).
+		The winding order is important because the computer lives in a 3D space, but renders the scene in a 2D space (the screen!). So to find out
+		which side of the triangle is facing the camera (front), the winding order is used. Some graphics APIs use the CW, while others use the
+		CCW, like OpenGL. The winding order is also used for backface culling, which is a technique used to improve rendering performance by 
+		not drawing the back faces of polygons that are not visible to the camera.

@@ -35,3 +35,29 @@
 		which side of the triangle is facing the camera (front), the winding order is used. Some graphics APIs use the CW, while others use the
 		CCW, like OpenGL. The winding order is also used for backface culling, which is a technique used to improve rendering performance by 
 		not drawing the back faces of polygons that are not visible to the camera.
+# Lesson 6:
+	- Graphics Pipeline:
+	A series of steps that a graphics API takes to render a 3D scene onto a 2D screen. It consists of a sequence of stages that are linearly
+		connected with each other, where the output of one stage is the input of the next stage. Also, some stages are programmable, meaning
+		that the user can modify the behavior of that stage by writing their own code (shaders), like the vertex shader and the fragment shader. 
+		In summary the graphics pipeline stages are:
+		- Vertex Shader: 
+			The stage where the vertices of the polygons are processed. The vertex shader takes in the vertex data (position, color, texture
+			coordinates etc) and applies tranformations to them, such as translation, rotation, and scaling. Those points in screen space form
+			the base shape of the polygon which is then passed to the next stage.
+		- Primitive Assembly:
+			In this stage the vertices are assembled into primitives (like triangles) based on the winding order and the type of primitive
+			being used. The output of this stage is a set of triangles that are ready to be rasterized.
+		- Rasterization:
+			With the primitives, the rasterization stage fills their area with pixels, called fragments. Each fragment represents a pixel on the
+			screen and contains information about its position, color, and depth. In this stage there's also a process called clipping, where any
+			fragments that are outside the view frustum (the visible area of the scene) are discarded. Finally, the output of this stage is a set
+			of fragments that are ready to be processed by the next stage.
+		- Fragment Shader:
+			Like Vertex Shader, this is another programmable stage and it works for each and every individual fragment. This stage is responsible
+			for determining the final color of each fragment based on its attributes (like color, texture coordinates, and lighting information).
+			The output is a set of colored fragments that are ready to be written to the framebuffer.
+		- Testing and Blending:
+			Here, the pixels go through various testings, like depth testing, and blending operations. This assures that the pixels are correctly
+			combined with what it's already on the buffer.
+		Once all processes are complete, the output image is written to the framebuffer, and then displayed on the screen.

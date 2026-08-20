@@ -1,5 +1,6 @@
 #include <GL/glew.h>
 #include <glfw/glfw3.h>
+#include <vector>
 #include <iostream>
 
 int main() {
@@ -26,6 +27,14 @@ int main() {
       glfwTerminate();
       return -1;
    }
+
+   // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
+   std::vector<float> vertices =
+   {
+      0.0f, 0.5f, 0.0f,    // Top vertex
+      -0.5f, -0.5, 0.0f,   // Bottom left vertex
+      0.5f, -0.5f, 0.0f    // Bottom right vertex
+   };
 
    // Set a position for the window on the screen
    glfwSetWindowPos(window, 600, 500);

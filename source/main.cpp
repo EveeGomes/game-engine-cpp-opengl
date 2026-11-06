@@ -42,7 +42,7 @@ int main() {
    // To use this context, we must specify the window that we want to use.
    glfwMakeContextCurrent(window);
 
-   // To be able o use OpenGL functions, we need to initialize GLEW! Then, our window will be ready to be rendered.
+   // To be able to use OpenGL functions, we need to initialize GLEW! Then, our window will be ready to be rendered.
    if (glewInit() != GLEW_OK)
    {
       std::cout << "Error trying to initialize GLEW." << std::endl;
@@ -59,7 +59,7 @@ int main() {
       // Swap the front and back buffers
       glfwSwapBuffers(window);
 
-      // Poll for and process events
+      // Poll for and to process events
       glfwPollEvents();
    }
 

@@ -29,6 +29,15 @@
 		That means the center of the screen is (0, 0), the left edge is (-1, 0), the right edge is (1, 0), the top edge is (0, 1), and the
 		bottom edge is (0, -1). The z-axis is also normalized, where -1 is the near plane and 1 is the far plance.
 		This normalization allows for consistent rendering across different screen resolutions and aspect ratios.
+
+					Top-Left corner (-1, 1)	            Top Edge (0, 1)	            Top-Right corner (1, 1)
+															^
+															|
+					Left Edge (-1, 0) <------------------ (0,0) ------------------> Right Edge (1, 0)
+															|
+															v
+					Bottom-Left corner (-1, -1)       Bottom Edge (0, -1)           Bottom-Right corner (1, -1)
+
 	- Each polygons is defined by its vertices (points in 3D space with their own x, y, z coordinates). A triangle has 3 vertices.
 		There are winding orders for defining the direction for tracing points of a triangle. It can be clockwise (CW) or counter-clocwise (CCW).
 		The winding order is important because the computer lives in a 3D space, but renders the scene in a 2D space (the screen!). So to find out
@@ -61,3 +70,16 @@
 			Here, the pixels go through various testings, like depth testing, and blending operations. This assures that the pixels are correctly
 			combined with what it's already on the buffer.
 		Once all processes are complete, the output image is written to the framebuffer, and then displayed on the screen.
+# Lesson 7:
+	- Shaders:
+	Shaders are small programs that run on the GPU and are used to control the rendering process. They are written in a shading language,
+		like GLSL (OpenGL Shading Language) or HLSL (High-Level Shading Language).
+		There are different types of shaders, but the most common ones are vertex shaders and fragment shaders.
+		- Vertex Shader:
+			The vertex shader is responsible for processing each vertex of a polygon. It takes in the vertex data (position, color,
+			texture coordinates, etc.) and applies transformations to them, such as translation, rotation, and scaling. The output of the
+			vertex shader is a set of transformed vertices that are passed to the next stage of the graphics pipeline.
+		- Fragment Shader:
+			The fragment shader is responsible for determining the final color of each fragment (pixel) on the screen. It takes in the
+			attributes of each fragment (color, texture coordinates, lighting information, etc.) and calculates the final color based on 
+			those attributes. The output of the fragment shader is a set of colored fragments that are ready to be written to the framebuffer.

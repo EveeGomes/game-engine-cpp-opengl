@@ -62,6 +62,21 @@ int main() {
    glShaderSource(vertexShader, 1, &vertexShaderCStr, nullptr);
    glCompileShader(vertexShader);
 
+   /**
+   * Now, we need to check if the shader compiled successfully, and if not, we need inform the user about the actual error.
+   * So we get the status of the vertex shader compilation using the glGetShaderiv function.
+   * If not successful, we get the error message using the glGetShaderInfoLog function, and print it to the console.
+   *  We use a buffer to store that message, and we need to specify the buffer size!
+   */
+   GLint success;
+   glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
+   if (!success) 
+   {
+      char infoLog[512];
+      glGetShaderInfoLog(vertexShader, 512, nullptr, infoLog);
+      std::cerr << "ERROR: VERTEX_SHADER_COMPILATIO_FAILED: " << infoLog << std::endl;
+   }
+
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =

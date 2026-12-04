@@ -2,6 +2,7 @@
 #include <glfw/glfw3.h>
 #include <vector>
 #include <iostream>
+#include <string>
 
 int main() {
 
@@ -27,6 +28,24 @@ int main() {
       glfwTerminate();
       return -1;
    }
+
+   /**
+   * Source code for the vertex shader
+   * 1st tell the GLSL version to use, in this case, we are using version 330 core profile.
+   * 2nd define the input layout of the vertex shader (vertex input at location zero). There are three floats in the input layout,
+   *  which represent the x, y, and z coordinates of the vertex position (ie, it s a 3D vector for each vertex position!).
+   * 3rd the main function, since it's a program and it needs an entry point. Like in C++ it's also called "main".
+   *  - on the 1st line a 3D position is converted to a 4D clip space vector (4th component is the 'w coordinate', set to default 1).
+   */
+   std::string vertexShaderSource = R"(
+      #version 330 core
+      layout (location = 0) in vec3 position;
+
+      void main()
+      {
+         gl_Position = vec4(position.x, position.y, position.z, 1.0);
+      }
+   )";
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =

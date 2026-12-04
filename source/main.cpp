@@ -47,6 +47,22 @@ int main() {
       }
    )";
 
+   /**
+   * Next step is to compile the vertex shader source code into a shader object.
+   * To do this, we need to create a shader object (create the vertex shader in the graphics card) using the glCreateShader function,
+   *  passing in the shader type (GL_VERTEX_SHADER).
+   * After creating the shader object (a vertex shader), we need to attach the source code using the glShaderSource function, but first
+   *  we need a pointer to the source code string, as a C string. By calling glShaderSource, we pass the shader object we want to work
+   *  with, the number of source code strings, and a pointer to the source code string.
+   * Then, we need to compile the shader (as the code is already in the graphics card) using the glCompileShader function, passing in 
+   *  the shader object we want to compile.
+   */
+   GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+   const char* vertexShaderCStr = vertexShaderSource.c_str();
+   glShaderSource(vertexShader, 1, &vertexShaderCStr, nullptr);
+   glCompileShader(vertexShader);
+
+
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =
    {

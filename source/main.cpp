@@ -77,6 +77,23 @@ int main() {
       std::cerr << "ERROR: VERTEX_SHADER_COMPILATIO_FAILED: " << infoLog << std::endl;
    }
 
+   /**
+   * Now we write the fragmens shader source code, which is responsible for calculating the color of each pixel in the triangle.
+   * Similar to the vertex shader, we need to specify the GLSL version; then the output value for this shader, which is a vec4
+   *  variable that represents the color of the pixel (the 4th component is the alpha channel, which is set to default 1). IE each
+   *  pixel will be written into that variable and passed to the output.
+   * Also similar to the vertex shader source code we need an entry point, the main function.
+   */
+   std::string fragmentShaderSource = R"(
+      #version 330 core
+      out vec4 FragColor;
+
+      void main()
+      {
+         FragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
+      }
+   )";
+
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =

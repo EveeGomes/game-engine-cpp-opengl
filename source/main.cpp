@@ -114,6 +114,16 @@ int main() {
       std::cerr << "ERROR:FRAGMENT_SHADER_COMPILATION_FAILED: " << infoLog << std::endl;
    }
 
+   /**
+   * Combine the vertex and fragment shaders into a shader program, which is used to render the triangle.
+   * We create a shader program object (in the graphics card), then attach the vertex and fragment shaders to it.
+   * Finally, we can link all the compiled shaders into the whole shader program or graphics pipeline!
+   */
+   GLuint shaderProgram = glCreateProgram();
+   glAttachShader(shaderProgram, vertexShader);
+   glAttachShader(shaderProgram, fragmentShader);
+   glLinkProgram(shaderProgram);
+
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =
    {

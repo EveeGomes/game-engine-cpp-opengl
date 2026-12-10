@@ -135,6 +135,14 @@ int main() {
       std::cerr << "ERROR:SHADER_PROGRAM_LINKING_FAILED: " << infoLog << std::endl;
    }
 
+   /**
+   * Once we confirm the compilation gone well, we can delete the shader objects from the GPU memory, as they are no longer needed 
+   *  after linking. This is a good practice to free up resources and avoid memory leaks. The shader program will still work even after
+   *  deleting the individual shaders, as the program has already been linked and compiled into a single executable unit.
+   */
+   glDeleteShader(vertexShader);
+   glDeleteShader(fragmentShader);
+
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =
    {

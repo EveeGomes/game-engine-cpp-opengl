@@ -31,10 +31,10 @@ int main() {
 
    /**
    * Source code for the vertex shader
-   * 1st tell the GLSL version to use, in this case, we are using version 330 core profile.
-   * 2nd define the input layout of the vertex shader (vertex input at location zero). There are three floats in the input layout,
+   * 1st, tell the GLSL version to use, in this case, we are using version 330 core profile.
+   * 2nd, define the input layout of the vertex shader (vertex input at location zero). There are three floats in the input layout,
    *  which represent the x, y, and z coordinates of the vertex position (ie, it s a 3D vector for each vertex position!).
-   * 3rd the main function, since it's a program and it needs an entry point. Like in C++ it's also called "main".
+   * 3rd, the main function, since it's a program and it needs an entry point. Like in C++ it's also called "main".
    *  - on the 1st line a 3D position is converted to a 4D clip space vector (4th component is the 'w coordinate', set to default 1).
    */
    std::string vertexShaderSource = R"(
@@ -49,12 +49,12 @@ int main() {
 
    /**
    * Next step is to compile the vertex shader source code into a shader object.
-   * To do this, we need to create a shader object (create the vertex shader in the graphics card) using the glCreateShader function,
+   * To do this, we need to --create a shader object-- (create the vertex shader in the graphics card) using the glCreateShader function,
    *  passing in the shader type (GL_VERTEX_SHADER).
-   * After creating the shader object (a vertex shader), we need to attach the source code using the glShaderSource function, but first
+   * After creating the shader object (a vertex shader), we need to --attach the source code-- using the glShaderSource function, but first
    *  we need a pointer to the source code string, as a C string. By calling glShaderSource, we pass the shader object we want to work
    *  with, the number of source code strings, and a pointer to the source code string.
-   * Then, we need to compile the shader (as the code is already in the graphics card) using the glCompileShader function, passing in 
+   * Then, we need to --compile the shader-- (as the code is already in the graphics card) using the glCompileShader function, passing in 
    *  the shader object we want to compile.
    */
    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
@@ -63,7 +63,7 @@ int main() {
    glCompileShader(vertexShader);
 
    /**
-   * Now, we need to check if the shader compiled successfully, and if not, we need inform the user about the actual error.
+   * Now, we need to --check if the shader compiled successfully--, and if not, we need inform the user about the actual error.
    * So we get the status of the vertex shader compilation using the glGetShaderiv function.
    * If not successful, we get the error message using the glGetShaderInfoLog function, and print it to the console.
    *  We use a buffer to store that message, and we need to specify the buffer size!
@@ -78,7 +78,7 @@ int main() {
    }
 
    /**
-   * Now we write the fragmens shader source code, which is responsible for calculating the color of each pixel in the triangle.
+   * Now we write the fragmens shader source code, which is --responsible for calculating the color of each pixel in the triangle--.
    * Similar to the vertex shader, we need to specify the GLSL version; then the output value for this shader, which is a vec4
    *  variable that represents the color of the pixel (the 4th component is the alpha channel, which is set to default 1). IE each
    *  pixel will be written into that variable and passed to the output.

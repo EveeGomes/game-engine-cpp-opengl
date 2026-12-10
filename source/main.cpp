@@ -64,7 +64,7 @@ int main() {
 
    /**
    * Now, we need to --check if the shader compiled successfully--, and if not, we need inform the user about the actual error.
-   * So we get the status of the vertex shader compilation using the glGetShaderiv function.
+   * So we get the status of the vertex shader compilation using the glGetShaderiv function (iv = integer value).
    * If not successful, we get the error message using the glGetShaderInfoLog function, and print it to the console.
    *  We use a buffer to store that message, and we need to specify the buffer size!
    */
@@ -102,6 +102,17 @@ int main() {
    const char* fragmentShaderSourceCStr = fragmentShaderSource.c_str();
    glShaderSource(fragmentShader, 1, &fragmentShaderSourceCStr, nullptr);
    glCompileShader(fragmentShader);
+
+   /**
+   * And finally, check for any errors during the compilation of the fragment shader, and print it to the console if any.
+   */
+   glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
+   if (!success) 
+   {
+      char infoLog[512];
+      glGetShaderInfoLog(fragmentShader, 512, nullptr, infoLog);
+      std::cerr << "ERROR:FRAGMENT_SHADER_COMPILATION_FAILED: " << infoLog << std::endl;
+   }
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =

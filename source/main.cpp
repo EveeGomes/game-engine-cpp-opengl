@@ -94,6 +94,14 @@ int main() {
       }
    )";
 
+   /**
+   * Then, like we did for vertex shader, we need to create a shader object for the fragment shader, attach the source code, and 
+   *  compile it.
+   */
+   GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+   const char* fragmentShaderSourceCStr = fragmentShaderSource.c_str();
+   glShaderSource(fragmentShader, 1, &fragmentShaderSourceCStr, nullptr);
+   glCompileShader(fragmentShader);
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =

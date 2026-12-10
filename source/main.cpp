@@ -124,6 +124,17 @@ int main() {
    glAttachShader(shaderProgram, fragmentShader);
    glLinkProgram(shaderProgram);
 
+   /**
+   * As always, check for any errors during the linking of the shader program, and print it to the console if any.
+   */
+   glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+   if (!success)
+   {
+      char infoLog[512];
+      glGetProgramInfoLog(shaderProgram, 512, nullptr, infoLog);
+      std::cerr << "ERROR:SHADER_PROGRAM_LINKING_FAILED: " << infoLog << std::endl;
+   }
+
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
    std::vector<float> vertices =
    {

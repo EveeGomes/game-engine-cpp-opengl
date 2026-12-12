@@ -151,6 +151,23 @@ int main() {
       0.5f, -0.5f, 0.0f    // Bottom right vertex
    };
 
+   /**
+   * Now we need to create a Vertex Array Object (VAO) and a Vertex Buffer Object (VBO) to store the vertex data of the triangle.
+   * Then, we make it active by binding it, using GL_ARRAY_BUFFER target which indicates this buffer will store an array of vertex
+   *  data.
+   * Once the buffer is active, we can transfer the vertex data from the CPU (system memory) to the GPU memory using glBufferData
+   *  function, specifying the size of the data, a pointer to
+   *  The GL_STAIC_DRAW usage indicates that the data will not change frequently, which allows the GPU to optimize the data storage
+   *  and access.
+   * After sending the data to the GPU, we can unbind the buffer by binding it to 0, which is a good practice to avoid accidental 
+   *  modifications to the buffer.
+   */
+   GLuint vbo;
+   glGenBuffers(1, &vbo);
+   glBindBuffer(GL_ARRAY_BUFFER, vbo);
+   glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
+   glBindBuffer(GL_ARRAY_BUFFER, 0);
+
    // Set a position for the window on the screen
    glfwSetWindowPos(window, 600, 500);
 

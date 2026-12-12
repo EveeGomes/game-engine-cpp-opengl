@@ -83,3 +83,9 @@
 			The fragment shader is responsible for determining the final color of each fragment (pixel) on the screen. It takes in the
 			attributes of each fragment (color, texture coordinates, lighting information, etc.) and calculates the final color based on 
 			those attributes. The output of the fragment shader is a set of colored fragments that are ready to be written to the framebuffer.
+# Lesson 8:
+	- Vertex Buffer and Rendering:
+	Vertex Buffer Objects (VBOs) are used to store vertex data (positions, colors, texture coordinates, etc.) in the GPU's memory for efficient rendering.
+		They allow for faster rendering by reducing the amount of data that needs to be sent from the CPU to the GPU for each frame.
+		To render a model, the vertex data is first uploaded to a VBO, and then the VBO is bound to the graphics pipeline. The graphics API then uses
+		the VBO to draw the model on the screen.

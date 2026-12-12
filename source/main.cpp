@@ -152,7 +152,7 @@ int main() {
    };
 
    /**
-   * Now we need to create a Vertex Array Object (VAO) and a Vertex Buffer Object (VBO) to store the vertex data of the triangle.
+   * Now we need to create a Vertex Buffer Object (VBO) to store the vertex data of the triangle.
    * Then, we make it active by binding it, using GL_ARRAY_BUFFER target which indicates this buffer will store an array of vertex
    *  data.
    * Once the buffer is active, we can transfer the vertex data from the CPU (system memory) to the GPU memory using glBufferData
@@ -167,6 +167,38 @@ int main() {
    glBindBuffer(GL_ARRAY_BUFFER, vbo);
    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+   /**
+   * With the data in the GPU, we need to tell the graphics pipeline, or more precisely the shader program, how to interpret the data. We
+   *  need to specify the layout of the vertex data, which is done using glVertexAttribPointer.
+   * OpenGL has a concept called Vertex Array Object (VAO), which is a container that stores the state of the vertex attributes (how the
+   *  vertex attributes are laid out in the buffer, and how they map to shader inputs).
+   * After creating the VAO, we make it active by binding it. 
+   * Then, we tell OpenGL that within the currently bound VAO, we want to associate a buffer we've uploaded data into (the vbo 
+   *  previously created), at the source of vertex data.
+   * Next step is to tell OpenGL how to interpret the vertex data in the buffer. We specify the layout of the vertex data using
+   *  glVertexAttribPointer:
+   *   - the 1st parameter is the index of the vertex attribute (location = 0 in the vertex shader).
+   *   - the 2nd parameter is the number of components per vertex attribute (3 for x, y, z).
+   *   - the 3rd parameter is the data type of each component (GL_FLOAT for float).
+   *   - the 4th parameter is whether the data should be normalized (GL_FALSE for no normalization).
+   *   - the 5th parameter is the stride, which is the byte offset between consecutive vertex attributes (3 * sizeof(float) for tightly
+   *     packed data).
+   *   - the 6th parameter is the offset of the first component of the first vertex attribute in the buffer (0 for tightly packed data).
+   *     It tells OpenGL where to start reading the vertex data in the buffer. Since we're only using one attribute (position), the offset
+   *     is 0 (null).
+   * Finally, we enable the vertex attribute array for the specified index (location = 0) using glEnableVertexAttribArray.
+   * With those steps, the shader knows how to access the vertex data. So, we can unbind the buffer as well as the VAO. The next thing is
+   *  to move on with the drawing process, which will be done in the main loop of the program.
+   */
+   GLuint vao;
+   glGenVertexArrays(1, &vao);
+   glBindVertexArray(vao);
+   glBindBuffer(GL_ARRAY_BUFFER, vbo);
+   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+   glEnableVertexAttribArray(0);
+   glBindBuffer(GL_ARRAY_BUFFER, 0);
+   glBindVertexArray(0);
 
    // Set a position for the window on the screen
    glfwSetWindowPos(window, 600, 500);

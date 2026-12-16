@@ -174,11 +174,12 @@ int main() {
    glDeleteShader(fragmentShader);
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
+   /** As color was added to the shader program, we also need to add the data here on the vertices array */
    std::vector<float> vertices =
    {
-      0.0f, 0.5f, 0.0f,    // Top vertex
-      -0.5f, -0.5f, 0.0f,   // Bottom left vertex
-      0.5f, -0.5f, 0.0f    // Bottom right vertex
+      0.0f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f,     // Top vertex; red
+      -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,   // Bottom left vertex; green
+      0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f     // Bottom right vertex; blue
    };
 
    /**

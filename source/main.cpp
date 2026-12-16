@@ -54,13 +54,23 @@ int main() {
    *  which represent the x, y, and z coordinates of the vertex position (ie, it s a 3D vector for each vertex position!).
    * 3rd, the main function, since it's a program and it needs an entry point. Like in C++ it's also called "main".
    *  - on the 1st line a 3D position is converted to a 4D clip space vector (4th component is the 'w coordinate', set to default 1).
+   * L9.
+   * Besides position, we can also pass other attributes to the vertex shader, such as color, texture coordinates, normals, etc.
+   * So, we'll add another input layout for the color attribute, which is a vec3 (3 floats) representing the RGB color of the vertex.
+   *  In location 1, meaning at index 1 of the vertex attributes, we have the color attribute. This will allow us to pass color
+   *  information to the vertex shader for each vertex. We then declare an output variable for the color, which will be passed to the
+   *  fragment shader. The output variable is a vec3, representing the RGB color of the vertex.
    */
    std::string vertexShaderSource = R"(
       #version 330 core
       layout (location = 0) in vec3 position;
+      layout (location = 1) in vec3 color;
+
+      out vec3 vColor;
 
       void main()
       {
+         vColor = color;
          gl_Position = vec4(position.x, position.y, position.z, 1.0);
       }
    )";
@@ -106,9 +116,11 @@ int main() {
       #version 330 core
       out vec4 FragColor;
 
+      in vec3 vColor;
+
       void main()
       {
-         FragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
+         FragColor = vec4(vColor, 1.0f);
       }
    )";
 

@@ -219,6 +219,16 @@ int main() {
       glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
       glClear(GL_COLOR_BUFFER_BIT);
 
+      /**
+      * Activate the shader program with glUseProgram function which sets the current shader program to be used for rendering.
+      * Next, bind the VAO containing the vertex data layout.
+      * To finally draw the triangle, we call glDrawArrays function, which takes the primitive type (GL_TRIANGLES), the starting
+      *  index (0), and the number of vertices to draw (3).
+      */
+      glUseProgram(shaderProgram);
+      glBindVertexArray(vao);
+      glDrawArrays(GL_TRIANGLES, 0, 3);
+
       // Swap the front and back buffers
       glfwSwapBuffers(window);
 

@@ -29,6 +29,24 @@ int main() {
       return -1;
    }
 
+   // Set a position for the window on the screen
+   glfwSetWindowPos(window, 600, 500);
+
+   /**
+   * OpenGL functions live in the GPU, and we need to create a context to use them. A context is an environment that allows us to 
+   *  access OpenGL functions and resources! With that context activated, C++ code will be able to know those functions memory addresses 
+   *  by fetching them with GLEW, a library that helps us to manage OpenGL extensions and function pointers.
+   */
+   // To use this context, we must specify the window that we want to use.
+   glfwMakeContextCurrent(window);
+
+   // To be able to use OpenGL functions, we need to initialize GLEW! Then, our window will be ready to be rendered.
+   if (glewInit() != GLEW_OK)
+   {
+      std::cout << "Error trying to initialize GLEW." << std::endl;
+      return -1;
+   }
+
    /**
    * Source code for the vertex shader
    * 1st, tell the GLSL version to use, in this case, we are using version 330 core profile.
@@ -198,19 +216,6 @@ int main() {
    glEnableVertexAttribArray(0);
    glBindBuffer(GL_ARRAY_BUFFER, 0);
    glBindVertexArray(0);
-
-   // Set a position for the window on the screen
-   glfwSetWindowPos(window, 600, 500);
-
-   // To use this context, we must specify the window that we want to use.
-   glfwMakeContextCurrent(window);
-
-   // To be able to use OpenGL functions, we need to initialize GLEW! Then, our window will be ready to be rendered.
-   if (glewInit() != GLEW_OK)
-   {
-      std::cout << "Error trying to initialize GLEW." << std::endl;
-      return -1;
-   }
    
    // If the window was created successfully, we enter the main event loop (which continues until the window is closed).
    while (!glfwWindowShouldClose(window))

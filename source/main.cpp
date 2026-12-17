@@ -106,6 +106,14 @@ int main() {
    }
 
    /**
+   * A uniform variable is a global variable in the shader that can be set from the CPU (C++ code) to the GPU, and used in the shader. It
+   *  is called "uniform" because its value is constant for all vertices or fragments processed by the shader during a single draw call.
+   *  We can use it here to tint the whole shape.
+   * We declare it in the fragment shader, and we can set its value from the C++ code. We need to get its location first using
+   *  glGetUniformLocation, and then we can set its value using glUniform4f (for a vec4).
+   */
+
+   /**
    * Now we write the fragmens shader source code, which is --responsible for calculating the color of each pixel in the triangle--.
    * Similar to the vertex shader, we need to specify the GLSL version; then the output value for this shader, which is a vec4
    *  variable that represents the color of the pixel (the 4th component is the alpha channel, which is set to default 1). IE each
@@ -117,10 +125,11 @@ int main() {
       out vec4 FragColor;
 
       in vec3 vColor;
+      uniform vec4 uColor;
 
       void main()
       {
-         FragColor = vec4(vColor, 1.0f);
+         FragColor = vec4(vColor, 1.0f) * uColor;
       }
    )";
 
@@ -283,6 +292,8 @@ int main() {
 
    glBindBuffer(GL_ARRAY_BUFFER, 0);
    glBindVertexArray(0);
+
+   GLint uColorLoc = glGetUniformLocation(shaderProgram, "uColor");
    
    // If the window was created successfully, we enter the main event loop (which continues until the window is closed).
    while (!glfwWindowShouldClose(window))
@@ -298,6 +309,7 @@ int main() {
       *  index (0), and the number of vertices to draw (3).
       */
       glUseProgram(shaderProgram);
+      glUniform4f(uColorLoc, 0.0f, 1.0f, 0.0f, 1.0f);
       glBindVertexArray(vao);
       glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
@@ -307,7 +319,7 @@ int main() {
       // Poll for and to process events
       glfwPollEvents();
    }
-
+    
    // Clean and terminate the GLFW library
    glfwTerminate();
 

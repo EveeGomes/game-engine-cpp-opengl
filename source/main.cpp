@@ -174,12 +174,42 @@ int main() {
    glDeleteShader(fragmentShader);
 
    // Create a data structure to represent our triangle. Ie, we'll use vectors to store the vertices of the triamgle.
-   /** As color was added to the shader program, we also need to add the data here on the vertices array */
+   /** 
+   * As color was added to the shader program, we also need to add the data here on the vertices array.
+   * L9. To render a rectangle, we need to define four vertices (one for each corner of the rectangle). Each vertex will have a position
+   *  and a color attribute. The position is defined by three floats (x, y, z), and the color is defined by three floats (r, g, b). The
+   *  vertices are defined in counter-clockwise order, starting from the top-right vertex.
+   *  OpenGL renders everything as triangles, so for a rectangle, we need to define two triangles. The first triangle is defined by the
+   *  top-right, top-left, and bottom-left vertices. The second triangle is defined by the top-right, bottom-left, and bottom-right
+   *  vertices.
+   *  However, instead of repeating the same vertices for the second triangle, we can use an index buffer to specify the order of the
+   *  vertices. This reduces memory usage as we don't need to send the same data to the GPU multiple times, allowing better GPU
+   *  optimization (vertex cache reuse).
+   * OpenGL requires that the vertices be defined in counter-clockwise order, which is the default winding order for front-facing
+   *  triangles. This means that when we define the vertices of the triangle, we need to specify them in a counter-clockwise order.
+   *  If we define them in a clockwise order, OpenGL will consider the triangle to be back-facing and will not render it.
+   */
    std::vector<float> vertices =
    {
-      0.0f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f,     // Top vertex; red
-      -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,   // Bottom left vertex; green
-      0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f     // Bottom right vertex; blue
+      0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f,          // Top-right vertex; red         0
+      -0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 0.0f,         // Top-left vertex; green        1
+      -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,        // Bottom-left vertex; blue      2
+      0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0.0f          // Bottom-right vertex; yellow   3
+   };
+
+   /**
+   * An Element Buffer Object (EBO) is a buffer that stores the indices of the vertices that make up the triangles. This allows us to reuse
+   *  It's similar to a VBO, but instead of storing vertex data (like attributes: position, color etc), it stores the indices of the
+   *  vertices that make up the triangles. This allows us to reuse vertices and reduce memory usage. It tells OpenGL which vertices to use
+   *  and which order.
+   * Then, we generate a buffer object for the EBO, bind it to the GL_ELEMENT_ARRAY_BUFFER target, and upload the index data to the GPU
+   *  using glBufferData. And then we can activate it within the VAO, so that OpenGL knows which EBO to use when drawing the triangles.
+   */
+
+   std::vector<unsigned int> indices =
+   {
+      0, 1, 2, // First triangle
+      0, 2, 3  // Second triangle
    };
 
    /**
@@ -197,6 +227,13 @@ int main() {
    glBindBuffer(GL_ARRAY_BUFFER, vbo);
    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+   GLuint ebo;
+   glGenBuffers(1, &ebo);
+   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+   glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(), GL_STATIC_DRAW);
+   // Once the data has been uploaded to the GPU, we can unbind the buffer.
+   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 
    /**
    * With the data in the GPU, we need to tell the graphics pipeline, or more precisely the shader program, how to interpret the data. We
@@ -230,11 +267,11 @@ int main() {
    * 
    * Stride: x,y,z,r,g,b
    */
-
    GLuint vao;
    glGenVertexArrays(1, &vao);
    glBindVertexArray(vao);
    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
 
    // Position
    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
@@ -262,7 +299,7 @@ int main() {
       */
       glUseProgram(shaderProgram);
       glBindVertexArray(vao);
-      glDrawArrays(GL_TRIANGLES, 0, 3);
+      glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
       // Swap the front and back buffers
       glfwSwapBuffers(window);

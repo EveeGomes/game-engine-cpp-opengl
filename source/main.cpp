@@ -220,13 +220,30 @@ int main() {
    * Finally, we enable the vertex attribute array for the specified index (location = 0) using glEnableVertexAttribArray.
    * With those steps, the shader knows how to access the vertex data. So, we can unbind the buffer as well as the VAO. The next thing is
    *  to move on with the drawing process, which will be done in the main loop of the program.
+   * 
+   * L9.
+   * After adding color attribute to the vertex shader, we need to update the vertex attribute pointer to include the color data, in order
+   *  for the program to understand how to access the color data for each vertex. The color attribute is located at index 1 in the vertex
+   *  shader, and it has 3 components (RGB). The stride is now 6 * sizeof(float) because we have 3 positions and 3 colors for each
+   *  vertex. The offset for the color attribute is 3 * sizeof(float), which is the size of the position data.
+   *  The offset will be 3*float because the color comes right after the position data which is 3 floats.
+   * 
+   * Stride: x,y,z,r,g,b
    */
+
    GLuint vao;
    glGenVertexArrays(1, &vao);
    glBindVertexArray(vao);
    glBindBuffer(GL_ARRAY_BUFFER, vbo);
-   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+
+   // Position
+   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
    glEnableVertexAttribArray(0);
+
+   // Color
+   glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+   glEnableVertexAttribArray(1);
+
    glBindBuffer(GL_ARRAY_BUFFER, 0);
    glBindVertexArray(0);
    
